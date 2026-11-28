@@ -5,18 +5,12 @@
 
 > ⚠️ 這是**框架**，不是某個人的部署。程式碼裡不寫死任何人的名字、公司、Zeabur 專案 ID、會議室或聯絡人——這些都走環境變數 / `profile.js` / `shortcuts.js`。改 code 時若發現又冒出 Casper/dentall 之類私有字串，就是還沒框架化乾淨，要抽掉。
 
-## Zeabur 部署（本 fork 的參考部署；自己 fork 請換成你自己的）
-- Project ID: `6a3b2d2ce41f9f1d1930387e`
-- Service ID: `6a3b2d35e41f9f1d19303880`
-- Server: Side_Project_A（Tokyo, server-69dc91575e919a56062ba518）
+## Railway 部署（本 fork 的參考部署；自己 fork 請換成你自己的）
+- 網址：https://yourassist.casper77chen.com（2026-11-28 起在 Railway；舊 your-assist77.zeabur.app 已停用）
+- Railway 專案 `assist`（f742eec9-8ee4-4ff8-8e7b-e0c3dfbd7a22）／服務 `your-assist`（d706d475-94a7-4696-b5e2-d351658f3ca5），新加坡
+- **push main 即自動部署**；部署後驗證：`curl -s -o /dev/null -w '%{http_code}' https://yourassist.casper77chen.com/healthz` 回 200
 
-重新部署（務必帶 --service-id，否則會建重複服務）：
-```bash
-npx zeabur@latest deploy --project-id 6a3b2d2ce41f9f1d1930387e --service-id 6a3b2d35e41f9f1d19303880 --json
-```
-> ⚠️ **`deploy` 完別急著 `service restart`。** 這個服務 `deploy` 後會自己滾新版（約 60–90 秒），直接 poll 對外網址等它更新即可。太早 restart 會撞到還在 build 的流程、bounce 到舊 pod，反而看起來像「沒更新」。只有「改環境變數」這種不會觸發重新部署的情況才需要手動 restart。
-
-部署後要在 Zeabur 設環境變數（至少 `LINE_CHANNEL_SECRET`/`LINE_CHANNEL_ACCESS_TOKEN`/`ANTHROPIC_API_KEY`/`ASSISTANT_NAME`/`OWNER_NAME`/`SETUP_KEY`）並綁網域，webhook 指向 `https://網域/webhook`。完整步驟見 [ONBOARDING.md](./ONBOARDING.md)。
+部署後要設環境變數（至少 `LINE_CHANNEL_SECRET`/`LINE_CHANNEL_ACCESS_TOKEN`/`ANTHROPIC_API_KEY`/`ASSISTANT_NAME`/`OWNER_NAME`/`SETUP_KEY`）並綁網域，webhook 指向 `https://網域/webhook`。完整步驟見 [ONBOARDING.md](./ONBOARDING.md)。
 
 ## 核心設計
 
