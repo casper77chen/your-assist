@@ -618,9 +618,9 @@ app.post("/notify/mywiki", express.json({ limit: "200kb" }), async (req, res) =>
 //   dashboardUrl
 // }
 app.post("/notify/dashboard", express.json({ limit: "100kb" }), async (req, res) => {
-  const expected = process.env.DASHBOARD_API_KEY || "casper-dash-2025";
+  const expected = process.env.DASHBOARD_API_KEY;
   const got = (req.headers.authorization || "").replace(/^Bearer\s+/i, "");
-  if (got !== expected) return res.status(401).json({ error: "key 不正確" });
+  if (!expected || got !== expected) return res.status(401).json({ error: "key 不正確" });
   const to = briefingUserId || lastSeenUserId;
   if (!to) return res.status(503).json({ error: "缺 OWNER_LINE_USER_ID" });
   try {
