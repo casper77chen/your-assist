@@ -582,7 +582,7 @@ app.post("/notify/mywiki", express.json({ limit: "200kb" }), async (req, res) =>
       );
     }
     if (Array.isArray(connectomePeople) && connectomePeople.length) {
-      const base = (process.env.MYWIKI_BASE_URL || "https://casper-mywiki.zeabur.app").replace(/\/$/, "");
+      const base = (process.env.MYWIKI_BASE_URL || "https://mywiki.casper77chen.com").replace(/\/$/, "");
       const lines = connectomePeople.slice(0, 5).map((p) => {
         const why =
           p.status === "ambiguous"

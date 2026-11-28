@@ -1066,7 +1066,7 @@ async function handleCommand(userId, text) {
         "・🧠 記憶：記你的偏好、存決策進知識庫",
         "・☑️ 待辦：新增/列出/完成（有到期日）",
         "・📨 主動推播：每日晨報、週回顧、會前背景、會後追蹤",
-        "完整清單 👉 https://casper-assist.zeabur.app/help",
+        `完整清單 👉 ${(process.env.PUBLIC_BASE_URL || "https://yourassist.casper77chen.com").replace(/\/$/, "")}/help`,
         "",
         "指令：",
         "・/meet — 待約會議清單（也可以直接說「看待約」）",

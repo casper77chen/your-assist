@@ -9,7 +9,7 @@ const refreshToken = process.env.GOOGLE_REFRESH_TOKEN;
 const calendarId = process.env.GOOGLE_CALENDAR_ID || "primary";
 const redirectUri =
   process.env.OAUTH_REDIRECT_URI ||
-  "https://casper-assist.zeabur.app/oauth/callback";
+  `${(process.env.PUBLIC_BASE_URL || "https://yourassist.casper77chen.com").replace(/\/$/, "")}/oauth/callback`;
 
 export const TIME_ZONE = "Asia/Taipei";
 // calendar 涵蓋讀寫事件 + 列出日曆（挖會議室用）；spreadsheets 給長期記憶（Phase 5）用
